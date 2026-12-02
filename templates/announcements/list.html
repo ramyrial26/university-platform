@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Announcements - UniPlatform{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Announcements</h1>
+    <p>Stay updated with the latest university news and information.</p>
+</section>
+
+{% if can_manage %}
+    <div class="page-action-button">
+        <a href="{% url 'manage_announcements' %}"
+           class="auth-button">
+            + Create Announcement
+        </a>
+    </div>
+{% endif %}
+
+{% if user.is_authenticated %}
+    {% if user.is_superuser or user.groups.all %}
+        <a href="{% url 'manage_announcements' %}" class="auth-button">
+            Manage Announcements
+        </a>
+    {% endif %}
+{% endif %}
+
+<div class="page-actions">
+
+    <span>{{ announcements|length }} announcements available</span>
+
+    <input
+        type="text"
+        id="announcementSearch"
+        placeholder="Search announcements..."
+        aria-label="Search announcements"
+    >
+
+</div>
+
+<div id="announcementList">
+
+    {% for announcement in announcements %}
+
+        <div class="card announcement-item">
+
+            <h3>{{ announcement.title }}</h3>
+
+            <p>
+                {{ announcement.content|truncatewords:30 }}
+            </p>
+
+            <div class="card-meta">
+
+                <span class="card-date">
+                    {{ announcement.created_at|date:"d M Y" }}
+                </span>
+
+                <span>University Announcement</span>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h3>No announcements available</h3>
+            <p>
+                There are currently no announcements to display.
+                Please check again later.
+            </p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

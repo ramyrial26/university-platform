@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - UniPlatform{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Welcome Back</h1>
+    <p>Sign in to access your university account.</p>
+</section>
+
+<div class="card auth-card">
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit" class="auth-button">
+            Sign In
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Departments - UniPlatform{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Academic Departments</h1>
+    <p>
+        Explore the different departments within our university
+        and discover their academic programs.
+    </p>
+</section>
+
+{% if can_manage %}
+    <div class="page-action-button">
+        <a href="{% url 'manage_departments' %}"
+           class="auth-button">
+            Manage Departments
+        </a>
+    </div>
+{% endif %}
+
+<div class="page-actions">
+
+    <span>{{ departments|length }} departments available</span>
+
+    <input
+        type="text"
+        id="departmentSearch"
+        placeholder="Search departments..."
+        aria-label="Search departments"
+    >
+
+</div>
+
+<div id="departmentList">
+
+    {% for department in departments %}
+
+        <div class="card department-item">
+
+            <h3>{{ department.name }}</h3>
+
+            <p>
+                {{ department.description|truncatewords:25 }}
+            </p>
+
+            <div class="card-meta">
+                <span>Academic Department</span>
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h3>No departments available</h3>
+            <p>
+                There are currently no departments to display.
+                Please check again later.
+            </p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
